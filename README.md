@@ -7,7 +7,6 @@ AURA is a voice-enabled health companion application designed to help users mana
 - **Health Tracking**: Log and monitor health metrics such as weight, blood pressure, and more. View historical trends and analytics.
 - **Voice Recognition**: Use voice commands to set reminders and interact with the app, powered by the OpenAI Whisper API and Web Speech API.
 - **Data Syncing**: Automatically sync health logs and reminders between local storage and the backend for consistent data access.
-- **Interactive Dashboard**: Visualize health data with interactive charts and graphs for better insights.
 
 ## Technologies Used
 ### Frontend

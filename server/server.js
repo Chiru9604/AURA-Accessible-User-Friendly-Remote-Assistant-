@@ -47,19 +47,21 @@ console.log('OpenAI API Key status:', process.env.OPENAI_API_KEY ? 'Present' : '
 app.use(cors());
 app.use(express.json());
 
-// Health Logs storage (in-memory for demo)
-let healthLogs = [];
-
-// Reminders storage using localStorage
+// Storage using localStorage
 import { LocalStorage } from 'node-localstorage';
 const localStorage = new LocalStorage('./scratch');
 
-// Initialize reminders from localStorage or empty array
+// Initialize reminders and health logs from localStorage or empty array
 let reminders = JSON.parse(localStorage.getItem('reminders') || '[]');
+let healthLogs = JSON.parse(localStorage.getItem('healthLogs') || '[]');
 
-// Function to save reminders to localStorage
+// Functions to save data to localStorage
 const saveRemindersToStorage = () => {
   localStorage.setItem('reminders', JSON.stringify(reminders));
+};
+
+const saveHealthLogsToStorage = () => {
+  localStorage.setItem('healthLogs', JSON.stringify(healthLogs));
 };
 
 // Voice transcription endpoint using OpenAI Whisper
@@ -94,7 +96,25 @@ app.post('/api/health-logs', (req, res) => {
     timestamp: new Date().toISOString()
   };
   healthLogs.unshift(log);
+  saveHealthLogsToStorage();
   res.status(201).json(log);
+});
+
+app.delete('/api/health-logs/:id', (req, res) => {
+  const index = healthLogs.findIndex(log => log.id === req.params.id);
+  if (index !== -1) {
+    healthLogs.splice(index, 1);
+    saveHealthLogsToStorage();
+    res.status(204).send();
+  } else {
+    res.status(404).json({ error: 'Health log not found' });
+  }
+});
+
+app.delete('/api/health-logs', (req, res) => {
+  healthLogs = [];
+  saveHealthLogsToStorage();
+  res.status(204).send();
 });
 
 // Reminders endpoints

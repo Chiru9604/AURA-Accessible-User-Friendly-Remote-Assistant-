@@ -98,22 +98,40 @@ export class ApiService {
   }
 
   static async deleteHealthLog(id) {
-    const response = await fetch(`${API_BASE_URL}/health-logs/${id}`, {
-      method: 'DELETE'
-    });
+    try {
+      const response = await fetch(`${API_BASE_URL}/health-logs/${id}`, {
+        method: 'DELETE'
+      });
 
-    if (!response.ok && response.status !== 404) {
-      throw new Error('Failed to delete health log');
+      if (!response.ok && response.status !== 404) {
+        throw new Error('Failed to delete health log');
+      }
+      
+      // Update local storage after successful deletion
+      const healthLogs = JSON.parse(localStorage.getItem('healthLogs') || '[]');
+      const updatedLogs = healthLogs.filter(log => log.id !== id);
+      localStorage.setItem('healthLogs', JSON.stringify(updatedLogs));
+    } catch (error) {
+      console.error('Error deleting health log:', error);
+      throw error;
     }
   }
 
   static async clearAllHealthLogs() {
-    const response = await fetch(`${API_BASE_URL}/health-logs`, {
-      method: 'DELETE'
-    });
+    try {
+      const response = await fetch(`${API_BASE_URL}/health-logs`, {
+        method: 'DELETE'
+      });
 
-    if (!response.ok) {
-      throw new Error('Failed to clear all health logs');
+      if (!response.ok) {
+        throw new Error('Failed to clear all health logs');
+      }
+      
+      // Clear local storage after successful deletion
+      localStorage.setItem('healthLogs', JSON.stringify([]));
+    } catch (error) {
+      console.error('Error clearing health logs:', error);
+      throw error;
     }
   }
 

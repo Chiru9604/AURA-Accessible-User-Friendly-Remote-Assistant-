@@ -24,6 +24,19 @@ class HealthStore {
     return this.healthLogs;
   }
 
+  deleteHealthLog(id) {
+    const index = this.healthLogs.findIndex(log => log.id === id);
+    if (index !== -1) {
+      this.healthLogs.splice(index, 1);
+      this.notifySubscribers();
+    }
+  }
+
+  clearAllHealthLogs() {
+    this.healthLogs = [];
+    this.notifySubscribers();
+  }
+
   // Reminder Methods
   addReminder(reminder) {
     if (!(reminder instanceof Reminder)) {

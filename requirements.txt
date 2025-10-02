@@ -1,0 +1,7 @@
+express
+node-localstorage
+dotenv
+@vitejs/plugin-react
+react
+react-dom
+vite
